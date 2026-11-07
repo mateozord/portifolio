@@ -20,7 +20,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { WhatsappIcon } from "@/components/brand-icons";
+import { WhatsappIcon } from "@/components/ui/brand-icons";
 import type { Locale } from "@/content/portfolio-content";
 import { useLocale } from "@/lib/locale-store";
 import { DemoBar, demoWhatsapp } from "../_components/demo-bar";

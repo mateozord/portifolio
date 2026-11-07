@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Mail, Send } from "lucide-react";
 import { profile } from "@/content/portfolio-content";
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/brand-icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/ui/brand-icons";
 import { KANJI } from "../_lib/copy";
 import { createKoiPond } from "../_lib/koi-engine";
 import { useNight } from "../_lib/use-night";

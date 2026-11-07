@@ -3,8 +3,8 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Clock, Wrench } from "lucide-react";
 import { profile, type Locale, type PortfolioDictionary } from "@/content/portfolio-content";
-import { Reveal, SectionHeader } from "@/components/motion-primitives";
-import { WhatsappIcon } from "@/components/brand-icons";
+import { Reveal, SectionHeader } from "@/components/ui/motion-primitives";
+import { WhatsappIcon } from "@/components/ui/brand-icons";
 import { cn, EASE_OUT } from "@/lib/cn";
 
 /** Link do WhatsApp com a mensagem já escrita para o plano escolhido. */

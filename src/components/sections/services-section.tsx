@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { LayoutDashboard, MonitorSmartphone, Palette, Workflow, type LucideIcon } from "lucide-react";
 import type { PortfolioDictionary } from "@/content/portfolio-content";
-import { SectionHeader } from "@/components/motion-primitives";
+import { SectionHeader } from "@/components/ui/motion-primitives";
 import { useTilt } from "@/lib/use-tilt";
 import { EASE_OUT } from "@/lib/cn";
 

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { RainbowStars } from "@/components/rainbow-stars";
+import { RainbowStars } from "@/components/effects/rainbow-stars";
 
 /**
  * A pilha de telas do hero clássico, trazida para cá: três projetos em

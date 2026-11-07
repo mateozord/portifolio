@@ -4,7 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { profile } from "@/content/portfolio-content";
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/brand-icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/ui/brand-icons";
 import { EASE, Seal } from "./ornaments";
 
 export default function Footer({ dictionary, copy }) {

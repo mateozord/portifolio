@@ -6,7 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Info, Sparkles, X } from "lucide-react";
 import type { PortfolioDictionary, Project } from "@/content/portfolio-content";
-import { GithubIcon } from "@/components/brand-icons";
+import { GithubIcon } from "@/components/ui/brand-icons";
 import { cn, EASE_OUT } from "@/lib/cn";
 
 type Labels = PortfolioDictionary["projects"];

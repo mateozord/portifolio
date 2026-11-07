@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Info, X } from "lucide-react";
-import { GithubIcon } from "@/components/brand-icons";
+import { GithubIcon } from "@/components/ui/brand-icons";
 import { KANJI } from "../_lib/copy";
 import { EASE, Seal } from "./ornaments";
 

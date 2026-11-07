@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { profile } from "@/content/portfolio-content";
-import { WhatsappIcon } from "@/components/brand-icons";
+import { WhatsappIcon } from "@/components/ui/brand-icons";
 
 /**
  * Botão de WhatsApp fixo no canto, só no celular: quem chega pelo link não

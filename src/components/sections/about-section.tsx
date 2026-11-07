@@ -5,7 +5,7 @@ import Image from "next/image";
 import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { Award, GraduationCap, MapPin } from "lucide-react";
 import type { PortfolioDictionary } from "@/content/portfolio-content";
-import { Reveal, SectionHeader } from "@/components/motion-primitives";
+import { Reveal, SectionHeader } from "@/components/ui/motion-primitives";
 import { EASE_OUT } from "@/lib/cn";
 
 export function AboutSection({ dictionary }: { dictionary: PortfolioDictionary }) {

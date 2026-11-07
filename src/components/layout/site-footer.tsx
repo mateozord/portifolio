@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { profile, type PortfolioDictionary } from "@/content/portfolio-content";
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/brand-icons";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/ui/brand-icons";
 import { EASE_OUT } from "@/lib/cn";
 
 export function SiteFooter({ dictionary }: { dictionary: PortfolioDictionary }) {

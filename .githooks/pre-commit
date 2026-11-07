@@ -1,0 +1,12 @@
+#!/bin/sh
+# Antes de cada commit: corrige o que o ESLint consegue nos arquivos alterados
+# e bloqueia o commit se sobrar erro ou se os tipos não fecharem.
+files=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(js|jsx|mjs|ts|tsx)$')
+[ -z "$files" ] && exit 0
+
+echo "$files" | xargs npx eslint --fix --max-warnings=0 || {
+  echo "ESLint encontrou problemas. Corrija e tente de novo (npm run lint)."
+  exit 1
+}
+echo "$files" | xargs git add
+npx tsc --noEmit || { echo "Erro de tipos. Rode npm run typecheck."; exit 1; }

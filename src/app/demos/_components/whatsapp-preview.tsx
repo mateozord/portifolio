@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { WhatsappIcon } from "@/components/brand-icons";
+import { WhatsappIcon } from "@/components/ui/brand-icons";
 import type { Locale } from "@/content/portfolio-content";
 import { demoWhatsapp, type DemoKind } from "./demo-bar";
 

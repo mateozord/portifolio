@@ -12,11 +12,11 @@ import {
 } from "framer-motion";
 import { ArrowDown, Database } from "lucide-react";
 import { profile, type PortfolioDictionary } from "@/content/portfolio-content";
-import { AnimatedHeading, Magnetic } from "@/components/motion-primitives";
-import { RainbowStars } from "@/components/rainbow-stars";
-import { WhatsappIcon } from "@/components/brand-icons";
+import { AnimatedHeading, Magnetic } from "@/components/ui/motion-primitives";
+import { RainbowStars } from "@/components/effects/rainbow-stars";
+import { WhatsappIcon } from "@/components/ui/brand-icons";
 import { cn, EASE_OUT } from "@/lib/cn";
-import { LiquidBlob } from "@/components/liquid-blob";
+import { LiquidBlob } from "@/components/effects/liquid-blob";
 
 const PARALLAX_SPRING = { stiffness: 70, damping: 20, mass: 0.8 };
 

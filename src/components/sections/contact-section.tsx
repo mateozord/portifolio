@@ -4,10 +4,10 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Fish, Mail, Send } from "lucide-react";
 import { profile, type PortfolioDictionary } from "@/content/portfolio-content";
-import { Reveal, SectionHeader } from "@/components/motion-primitives";
-import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/brand-icons";
+import { Reveal, SectionHeader } from "@/components/ui/motion-primitives";
+import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/ui/brand-icons";
 import { cn } from "@/lib/cn";
-import { KoiPond } from "@/components/koi-pond";
+import { KoiPond } from "@/components/effects/koi-pond";
 import { useIsTouch } from "@/lib/use-touch";
 
 type ContactSectionProps = {

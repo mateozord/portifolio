@@ -7,15 +7,15 @@ import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, Clock, ListChecks, MapPin, Search, Smartphone, type LucideIcon } from "lucide-react";
 import { portfolioContent, profile, type Locale } from "@/content/portfolio-content";
 import { useLocale } from "@/lib/locale-store";
-import { AmbientBackground } from "@/components/ambient";
-import { LocaleToggle } from "@/components/locale-toggle";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { Reveal, SectionHeader } from "@/components/motion-primitives";
-import { PricingSection } from "@/components/pricing-section";
-import { ProcessSection } from "@/components/process-section";
-import { WhatsappFab } from "@/components/whatsapp-fab";
-import { PauseOffscreen } from "@/components/pause-offscreen";
-import { WhatsappIcon } from "@/components/brand-icons";
+import { AmbientBackground } from "@/components/layout/ambient";
+import { LocaleToggle } from "@/components/layout/locale-toggle";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { Reveal, SectionHeader } from "@/components/ui/motion-primitives";
+import { PricingSection } from "@/components/sections/pricing-section";
+import { ProcessSection } from "@/components/sections/process-section";
+import { WhatsappFab } from "@/components/layout/whatsapp-fab";
+import { PauseOffscreen } from "@/components/layout/pause-offscreen";
+import { WhatsappIcon } from "@/components/ui/brand-icons";
 import { cn, EASE_OUT } from "@/lib/cn";
 
 /*

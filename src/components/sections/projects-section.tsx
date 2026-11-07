@@ -2,9 +2,9 @@
 
 import { useCallback, useState } from "react";
 import type { PortfolioDictionary, Project } from "@/content/portfolio-content";
-import { Reveal, SectionHeader } from "@/components/motion-primitives";
-import { ProjectCard } from "@/components/project-card";
-import { ProjectModal } from "@/components/project-modal";
+import { Reveal, SectionHeader } from "@/components/ui/motion-primitives";
+import { ProjectCard } from "@/components/ui/project-card";
+import { ProjectModal } from "@/components/ui/project-modal";
 
 /**
  * Projetos em duas camadas: os estudos de caso em destaque (cards largos, um

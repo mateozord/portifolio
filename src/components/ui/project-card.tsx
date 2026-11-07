@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Sparkles } from "lucide-react";
 import type { PortfolioDictionary, Project } from "@/content/portfolio-content";
-import { SparkleField } from "@/components/sparkle-field";
+import { SparkleField } from "@/components/effects/sparkle-field";
 import { useTilt } from "@/lib/use-tilt";
 import { cn, EASE_OUT } from "@/lib/cn";
 

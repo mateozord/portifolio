@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Hammer, MessagesSquare, FileText, Rocket, type LucideIcon } from "lucide-react";
 import type { PortfolioDictionary } from "@/content/portfolio-content";
-import { SectionHeader } from "@/components/motion-primitives";
+import { SectionHeader } from "@/components/ui/motion-primitives";
 import { EASE_OUT } from "@/lib/cn";
 
 // Mesma ordem de dictionary.process.steps.
