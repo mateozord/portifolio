@@ -11,7 +11,7 @@ import { AmbientBackground } from "@/components/layout/ambient";
 import { LocaleToggle } from "@/components/layout/locale-toggle";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Reveal, SectionHeader } from "@/components/ui/motion-primitives";
-import { PricingSection } from "@/components/sections/pricing-section";
+import { PricingSection } from "./pricing-section";
 import { ProcessSection } from "@/components/sections/process-section";
 import { WhatsappFab } from "@/components/layout/whatsapp-fab";
 import { PauseOffscreen } from "@/components/layout/pause-offscreen";
