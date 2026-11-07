@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import type { PortfolioDictionary, Project } from "@/content/portfolio-content";
+import type { PortfolioDictionary } from "@/content/portfolio-content";
 import { Reveal, SectionHeader } from "@/components/ui/motion-primitives";
 import { ProjectCard } from "@/components/ui/project-card";
 import { ProjectModal } from "@/components/ui/project-modal";
@@ -12,13 +12,7 @@ import { ProjectModal } from "@/components/ui/project-modal";
  * clara) e, abaixo, "Outros trabalhos" em cards menores. Cada card abre a
  * ficha com o problema, as decisões, o resultado e um desafio real.
  */
-export function ProjectsSection({
-  dictionary,
-  onSimilar,
-}: {
-  dictionary: PortfolioDictionary;
-  onSimilar: (project: Project) => void;
-}) {
+export function ProjectsSection({ dictionary }: { dictionary: PortfolioDictionary }) {
   const labels = dictionary.projects;
   const [openSlug, setOpenSlug] = useState<string | null>(null);
 
@@ -27,13 +21,6 @@ export function ProjectsSection({
   const openProject = labels.items.find((p) => p.slug === openSlug) ?? null;
 
   const close = useCallback(() => setOpenSlug(null), []);
-  const handleSimilar = useCallback(
-    (project: Project) => {
-      setOpenSlug(null);
-      onSimilar(project);
-    },
-    [onSimilar],
-  );
 
   return (
     <section id="projects" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
@@ -73,7 +60,7 @@ export function ProjectsSection({
         </>
       )}
 
-      <ProjectModal project={openProject} labels={labels} onClose={close} onSimilar={handleSimilar} />
+      <ProjectModal project={openProject} labels={labels} onClose={close} />
     </section>
   );
 }

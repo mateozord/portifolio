@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Fish, Mail, Send } from "lucide-react";
 import { profile, type PortfolioDictionary } from "@/content/portfolio-content";
@@ -10,28 +10,15 @@ import { cn } from "@/lib/cn";
 import { KoiPond } from "@/components/effects/koi-pond";
 import { useIsTouch } from "@/lib/use-touch";
 
-type ContactSectionProps = {
-  dictionary: PortfolioDictionary;
-  subject: string;
-  onSubjectChange: (subject: string) => void;
-  /** Muda quando um projeto preenche o assunto: o campo pisca para chamar atenção. */
-  prefillKey: number;
-};
-
-export function ContactSection({ dictionary, subject, onSubjectChange, prefillKey }: ContactSectionProps) {
+export function ContactSection({ dictionary }: { dictionary: PortfolioDictionary }) {
   const contact = dictionary.contact;
   const touch = useIsTouch();
   const form = contact.form;
-  const formRef = useRef<HTMLFormElement>(null);
-  const messageRef = useRef<HTMLTextAreaElement>(null);
   const [name, setName] = useState("");
+  const [subject, setSubject] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  // Assunto preenchido por um projeto: o próximo passo natural é escrever a mensagem.
-  useEffect(() => {
-    if (prefillKey > 0) messageRef.current?.focus({ preventScroll: true });
-  }, [prefillKey]);
 
   const composeBody = () =>
     `${form.name}: ${name.trim()}\n${form.email}: ${email.trim()}\n\n${message.trim()}`;
@@ -43,11 +30,6 @@ export function ContactSection({ dictionary, subject, onSubjectChange, prefillKe
     window.location.href = `mailto:${profile.email}?subject=${mailSubject}&body=${body}`;
   };
 
-  const sendByWhatsapp = () => {
-    if (!formRef.current?.reportValidity()) return;
-    const text = `*${subject.trim()}*\n\n${composeBody()}`;
-    window.open(`${profile.whatsappLink}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-  };
 
   return (
     <section id="contact" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-32">
@@ -62,32 +44,18 @@ export function ContactSection({ dictionary, subject, onSubjectChange, prefillKe
             <SectionHeader compact eyebrow={contact.eyebrow} title={contact.title} subtitle={contact.body} />
 
             <Reveal delay={0.15} className="mt-10 space-y-3">
-              <a
-                href={profile.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-ring group flex items-center gap-3 rounded-3xl bg-emerald-600 p-4 text-white sm:gap-4 sm:p-5 shadow-[0_18px_40px_-18px_rgb(5_150_105/0.8)] transition-transform hover:-translate-y-1"
-              >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/15 sm:h-12 sm:w-12">
-                  <WhatsappIcon className="h-6 w-6" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm text-white/80">{contact.whatsappHint}</span>
-                  <span className="block text-base font-semibold sm:text-lg">
-                    {contact.whatsappLabel} · {profile.whatsappDisplay}
-                  </span>
-                </span>
-                <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-300 group-hover:rotate-45" />
-              </a>
 
               <EmailRow label={contact.emailLabel} copyLabel={contact.copy} copiedLabel={contact.copied} />
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <SocialLink href={profile.linkedin} icon={<LinkedinIcon className="h-4 w-4" />}>
                   {contact.linkedinLabel}
                 </SocialLink>
                 <SocialLink href={profile.github} icon={<GithubIcon className="h-4 w-4" />}>
                   {contact.githubLabel}
+                </SocialLink>
+                <SocialLink href={profile.whatsappLink} icon={<WhatsappIcon className="h-4 w-4" />}>
+                  {contact.whatsappLabel}
                 </SocialLink>
               </div>
 
@@ -104,7 +72,6 @@ export function ContactSection({ dictionary, subject, onSubjectChange, prefillKe
 
           <Reveal delay={0.2} className="min-w-0">
             <form
-              ref={formRef}
               onSubmit={sendByEmail}
               data-pond-solid
               className="border-line bg-surface-strong/80 rounded-[1.75rem] border p-4 sm:p-7"
@@ -136,31 +103,18 @@ export function ContactSection({ dictionary, subject, onSubjectChange, prefillKe
                   />
                 </Field>
                 <Field label={form.subject} className="sm:col-span-2">
-                  <div className="relative">
-                    <input
-                      type="text"
-                      name="subject"
-                      required
-                      value={subject}
-                      onChange={(event) => onSubjectChange(event.target.value)}
-                      placeholder={form.subjectPlaceholder}
-                      className={inputClass}
-                    />
-                    {prefillKey > 0 && (
-                      <motion.span
-                        key={prefillKey}
-                        aria-hidden
-                        initial={{ opacity: 1, scale: 1 }}
-                        animate={{ opacity: 0, scale: 1.04 }}
-                        transition={{ duration: 1.6, delay: 0.5, ease: "easeOut" }}
-                        className="ring-accent pointer-events-none absolute inset-0 rounded-2xl ring-2"
-                      />
-                    )}
-                  </div>
+                  <input
+                    type="text"
+                    name="subject"
+                    required
+                    value={subject}
+                    onChange={(event) => setSubject(event.target.value)}
+                    placeholder={form.subjectPlaceholder}
+                    className={inputClass}
+                  />
                 </Field>
                 <Field label={form.message} className="sm:col-span-2">
                   <textarea
-                    ref={messageRef}
                     name="message"
                     required
                     rows={5}
@@ -179,14 +133,6 @@ export function ContactSection({ dictionary, subject, onSubjectChange, prefillKe
                 >
                   <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   {form.submitEmail}
-                </button>
-                <button
-                  type="button"
-                  onClick={sendByWhatsapp}
-                  className="focus-ring inline-flex flex-auto items-center justify-center gap-2 rounded-full border border-emerald-600/30 whitespace-nowrap bg-emerald-500/10 px-5 py-3.5 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-500/15 dark:text-emerald-300"
-                >
-                  <WhatsappIcon className="h-4 w-4" />
-                  {form.submitWhatsapp}
                 </button>
               </div>
               <p className="text-muted mt-3 text-center text-xs">{form.hint}</p>

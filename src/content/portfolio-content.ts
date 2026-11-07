@@ -99,7 +99,6 @@ export type PortfolioDictionary = {
     openCase: string;
     live: string;
     code: string;
-    similar: string;
     highlightsTitle: string;
     stackTitle: string;
     close: string;
@@ -140,14 +139,12 @@ export type PortfolioDictionary = {
     title: string;
     body: string;
     whatsappLabel: string;
-    whatsappHint: string;
     emailLabel: string;
     linkedinLabel: string;
     githubLabel: string;
     copy: string;
     copied: string;
     /** `{project}` é trocado pelo nome do projeto. */
-    similarSubject: string;
     form: {
       title: string;
       name: string;
@@ -159,7 +156,6 @@ export type PortfolioDictionary = {
       message: string;
       messagePlaceholder: string;
       submitEmail: string;
-      submitWhatsapp: string;
       hint: string;
     };
   };
@@ -663,19 +659,19 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       about: "Sobre",
       process: "Processo",
       contact: "Contato",
-      cta: "Vamos conversar",
+      cta: "Contato",
       openMenu: "Abrir menu",
       closeMenu: "Fechar menu",
     },
     theme: { toLight: "Mudar para o tema claro", toDark: "Mudar para o tema escuro" },
     hero: {
-      availability: "Front-end · React · TypeScript",
-      title: "Construo interfaces que *as pessoas entendem.*",
+      availability: "Desenvolvedor RPA · Python · Front-end",
+      title: "Automatizo processos e construo *interfaces claras.*",
       intro:
-        "Sou Mateus Fantin, desenvolvedor front-end em São Paulo e formado em Análise e Desenvolvimento de Sistemas. Trabalho com React, TypeScript e Next.js, e uso Python e bancos de dados para automatizar processos e dar forma aos dados.",
+        "Sou Mateus Fantin, desenvolvedor RPA em São Paulo e formado em Análise e Desenvolvimento de Sistemas. No trabalho, construo robôs em Python que automatizam processos; nos projetos pessoais, crio interfaces com React e TypeScript.",
       ctaPrimary: "Ver projetos",
       ctaSecondary: "Ver GitHub",
-      proof: ["6 projetos no ar", "React · TypeScript · Python", "São Paulo, BR"],
+      proof: ["6 projetos no ar", "Python · React · TypeScript", "São Paulo, BR"],
       floatingLive: "Dados ao vivo",
       floatingMasterpiece: "Rainbow Masterpiece",
       floatingStack: "Supabase · RLS",
@@ -744,6 +740,12 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
         "Do layout ao banco de dados: entrego a funcionalidade inteira e sei explicar cada decisão.",
       items: [
         {
+          title: "Automação e RPA",
+          description:
+            "Robôs em Python que automatizam processos de ponta a ponta: é o que faço profissionalmente hoje, com agendamento, tratamento de erros e execução em Linux.",
+          tags: ["Python", "RPA", "Linux", "SQL"],
+        },
+        {
           title: "Front-end",
           description:
             "Interfaces em React, Next.js e TypeScript: responsivas, acessíveis e rápidas, com animações que ajudam a entender em vez de só enfeitar.",
@@ -754,12 +756,6 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
           description:
             "APIs e bancos de dados com Supabase, PostgreSQL e FastAPI, regras de acesso no próprio banco (RLS) e integração com APIs externas.",
           tags: ["PostgreSQL", "Supabase", "FastAPI"],
-        },
-        {
-          title: "Automação",
-          description:
-            "Robôs e scripts em Python que tiram tarefas repetitivas do caminho: coleta de dados, relatórios e rotinas agendadas.",
-          tags: ["Python", "GitHub Actions", "APIs"],
         },
         {
           title: "UX/UI e motion",
@@ -789,7 +785,6 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       openCase: "Ver detalhes",
       live: "Ver ao vivo",
       code: "Código",
-      similar: "Conversar sobre este projeto",
       highlightsTitle: "Destaques",
       stackTitle: "Tecnologias",
       close: "Fechar",
@@ -799,30 +794,30 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     },
     about: {
       eyebrow: "Sobre mim",
-      title: "Das operações do turismo *ao código*",
+      title: "Das operações *à automação*",
       paragraphs: [
-        "Comecei em operações na CVC Corp e hoje trabalho com grupos específicos, resolvendo problemas de clientes com prazo apertado. Foi no dia a dia do turismo que aprendi a lidar com sistemas, processos e pressão real de negócio, bem antes de escrever a primeira linha de código.",
-        "Hoje sou formado em Análise e Desenvolvimento de Sistemas e uno quatro frentes em cada entrega: design, banco de dados, desenvolvimento web e automação. Por isso entendo o problema do seu negócio antes de propor a solução, e entrego o produto inteiro, não só uma parte dele.",
+        "Trabalho na CVC Corp, onde comecei em operações e hoje sou desenvolvedor RPA: crio robôs em Python que automatizam processos do dia a dia, com Linux e bancos de dados no caminho.",
+        "Sou formado em Análise e Desenvolvimento de Sistemas. Fora do trabalho, construo produtos completos para estudar e me desafiar: interfaces em React e TypeScript, dados e animação. Uso IA no dia a dia para acelerar e reviso tudo o que vai para produção.",
       ],
       photoAlt: "Foto de Mateus Fantin",
       location: "São Paulo, BR",
       stats: [
         { value: 6, label: "projetos construídos" },
-        { value: 4, label: "frentes em cada entrega" },
+        { value: 312, label: "testes automatizados no DeskBuddy" },
         { value: 15, suffix: "+", label: "tecnologias no dia a dia" },
       ],
       journey: [
-        { title: "Operações no turismo", detail: "CVC Corp · operações e grupos" },
+        { title: "Operações no turismo", detail: "CVC Corp" },
         { title: "Análise e Desenvolvimento de Sistemas", detail: "Impacta · 2024–2026" },
-        { title: "Desenvolvimento web", detail: "Sites, sistemas e dashboards" },
-        { title: "Automação e dados", detail: "Hoje" },
+        { title: "Projetos pessoais", detail: "Produtos web e desktop no ar" },
+        { title: "Desenvolvedor RPA", detail: "CVC Corp · hoje" },
       ],
       stackTitle: "Stack",
       stack: [
+        { label: "Automação", items: ["Python", "RPA", "Linux", "GitHub Actions"] },
         { label: "Front-end", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
-        { label: "Dados", items: ["SQL", "Supabase", "PostgreSQL", "Power BI", "Excel"] },
-        { label: "Automação", items: ["Python", "FastAPI", "Integrações com WhatsApp", "Scripts e bots"] },
-        { label: "Design", items: ["UI Design", "Identidade visual", "Prototipação", "Motion"] },
+        { label: "Dados", items: ["SQL", "PostgreSQL", "Supabase", "Power BI", "Excel"] },
+        { label: "Ferramentas", items: ["Git", "Claude (IA)", "Tauri", "Remotion", "Figma"] },
       ],
       educationTitle: "Formação",
       degree: "Análise e Desenvolvimento de Sistemas",
@@ -851,7 +846,7 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
         },
         {
           title: "Construir",
-          description: "TypeScript estrito, linter e testes automatizados, em commits pequenos e fáceis de revisar.",
+          description: "TypeScript estrito, linter e testes automatizados, com IA (Claude) para acelerar e revisão humana em tudo que vai para produção.",
         },
         {
           title: "Medir",
@@ -886,15 +881,13 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       pondHint: "Clique na água para alimentar os peixes",
       eyebrow: "Contato",
       title: "Vamos *conversar?*",
-      body: "Para oportunidades, projetos ou uma conversa sobre código. Respondo por e-mail, LinkedIn ou WhatsApp.",
+      body: "Para conversar sobre automação, front-end ou algum dos projetos acima. O jeito mais rápido é pelo LinkedIn ou e-mail.",
       whatsappLabel: "WhatsApp",
-      whatsappHint: "O jeito mais rápido de falar comigo",
       emailLabel: "E-mail",
       linkedinLabel: "LinkedIn",
       githubLabel: "GitHub",
       copy: "Copiar e-mail",
       copied: "Copiado!",
-      similarSubject: "Sobre o projeto {project}",
       form: {
         title: "Ou me mande uma mensagem",
         name: "Nome",
@@ -902,16 +895,15 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
         email: "E-mail",
         emailPlaceholder: "voce@empresa.com",
         subject: "Assunto",
-        subjectPlaceholder: "Ex.: oportunidade de front-end",
+        subjectPlaceholder: "Ex.: automação, front-end ou um dos projetos",
         message: "Mensagem",
-        messagePlaceholder: "Conte um pouco sobre a vaga, o time ou o projeto.",
+        messagePlaceholder: "Sobre o que você quer conversar?",
         submitEmail: "Enviar por e-mail",
-        submitWhatsapp: "Enviar pelo WhatsApp",
-        hint: "Os botões abrem seu e-mail ou WhatsApp com a mensagem pronta.",
+        hint: "O botão abre seu e-mail com a mensagem pronta.",
       },
     },
     footer: {
-      tagline: "Desenvolvedor front-end em São Paulo.",
+      tagline: "Desenvolvedor RPA e front-end em São Paulo.",
       builtWith: "Feito com Next.js, Tailwind CSS e Framer Motion.",
       backToTop: "Voltar ao topo",
     },
@@ -923,19 +915,19 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       about: "About",
       process: "Process",
       contact: "Contact",
-      cta: "Let's talk",
+      cta: "Contact",
       openMenu: "Open menu",
       closeMenu: "Close menu",
     },
     theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme" },
     hero: {
-      availability: "Front-end · React · TypeScript",
-      title: "I build interfaces *people understand.*",
+      availability: "RPA developer · Python · Front-end",
+      title: "I automate processes and build *clear interfaces.*",
       intro:
-        "I\'m Mateus Fantin, a front-end developer in São Paulo with a degree in Systems Analysis and Development. I work with React, TypeScript and Next.js, and use Python and databases to automate processes and give shape to data.",
+        "I'm Mateus Fantin, an RPA developer in São Paulo with a degree in Systems Analysis and Development. At work I build Python bots that automate processes; in my own projects I build interfaces with React and TypeScript.",
       ctaPrimary: "See projects",
       ctaSecondary: "See GitHub",
-      proof: ["6 projects live", "React · TypeScript · Python", "São Paulo, Brazil"],
+      proof: ["6 projects live", "Python · React · TypeScript", "São Paulo, Brazil"],
       floatingLive: "Live data",
       floatingMasterpiece: "Rainbow Masterpiece",
       floatingStack: "Supabase · RLS",
@@ -999,6 +991,12 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
         "From layout to database: I ship the whole feature and can explain every decision.",
       items: [
         {
+          title: "Automation and RPA",
+          description:
+            "Python bots that automate processes end to end: it's what I do professionally today, with scheduling, error handling and runs on Linux.",
+          tags: ["Python", "RPA", "Linux", "SQL"],
+        },
+        {
           title: "Front-end",
           description:
             "Interfaces in React, Next.js and TypeScript: responsive, accessible and fast, with motion that helps people understand instead of just decorating.",
@@ -1009,12 +1007,6 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
           description:
             "APIs and databases with Supabase, PostgreSQL and FastAPI, access rules enforced in the database (RLS) and integrations with external APIs.",
           tags: ["PostgreSQL", "Supabase", "FastAPI"],
-        },
-        {
-          title: "Automation",
-          description:
-            "Python bots and scripts that take repetitive work off the table: data collection, reports and scheduled routines.",
-          tags: ["Python", "GitHub Actions", "APIs"],
         },
         {
           title: "UX/UI and motion",
@@ -1044,7 +1036,6 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       openCase: "See details",
       live: "View live",
       code: "Code",
-      similar: "Talk about this project",
       highlightsTitle: "Highlights",
       stackTitle: "Tech stack",
       close: "Close",
@@ -1054,30 +1045,30 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     },
     about: {
       eyebrow: "About me",
-      title: "From travel operations *to code*",
+      title: "From operations *to automation*",
       paragraphs: [
-        "I started in operations at CVC Corp, and today I work with specific groups, solving customer problems on tight deadlines. The day-to-day of the travel business taught me to deal with systems, processes and real business pressure, long before I wrote my first line of code.",
-        "Today I hold a degree in Systems Analysis and Development and bring four areas together in every delivery: design, databases, web development and automation. That's why I understand your business problem before proposing a solution, and deliver the whole product, not just a piece of it.",
+        "I work at CVC Corp, where I started in operations and am now an RPA developer: I build Python bots that automate day-to-day processes, with Linux and databases along the way.",
+        "I have a degree in Systems Analysis and Development. Outside work, I build complete products to learn and challenge myself: interfaces in React and TypeScript, data and motion. I use AI every day to move faster and I review everything that ships.",
       ],
       photoAlt: "Photo of Mateus Fantin",
       location: "São Paulo, Brazil",
       stats: [
         { value: 6, label: "projects built" },
-        { value: 4, label: "areas in every delivery" },
+        { value: 312, label: "automated tests in DeskBuddy" },
         { value: 15, suffix: "+", label: "tools used daily" },
       ],
       journey: [
-        { title: "Travel operations", detail: "CVC Corp · operations and groups" },
+        { title: "Travel operations", detail: "CVC Corp" },
         { title: "Systems Analysis and Development", detail: "Impacta · 2024–2026" },
-        { title: "Web development", detail: "Sites, systems and dashboards" },
-        { title: "Automation and data", detail: "Today" },
+        { title: "Personal projects", detail: "Web and desktop products, live" },
+        { title: "RPA developer", detail: "CVC Corp · today" },
       ],
       stackTitle: "Stack",
       stack: [
+        { label: "Automation", items: ["Python", "RPA", "Linux", "GitHub Actions"] },
         { label: "Front-end", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
-        { label: "Data", items: ["SQL", "Supabase", "PostgreSQL", "Power BI", "Excel"] },
-        { label: "Automation", items: ["Python", "FastAPI", "WhatsApp integrations", "Scripts and bots"] },
-        { label: "Design", items: ["UI design", "Visual identity", "Prototyping", "Motion"] },
+        { label: "Data", items: ["SQL", "PostgreSQL", "Supabase", "Power BI", "Excel"] },
+        { label: "Tools", items: ["Git", "Claude (AI)", "Tauri", "Remotion", "Figma"] },
       ],
       educationTitle: "Education",
       degree: "Systems Analysis and Development",
@@ -1106,7 +1097,7 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
         },
         {
           title: "Build",
-          description: "Strict TypeScript, a linter and automated tests, in small commits that are easy to review.",
+          description: "Strict TypeScript, a linter and automated tests, with AI (Claude) to move faster and human review on everything that ships.",
         },
         {
           title: "Measure",
@@ -1141,15 +1132,13 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       pondHint: "Click the water to feed the fish",
       eyebrow: "Contact",
       title: "Let's *talk?*",
-      body: "For opportunities, projects or a chat about code. I reply by email, LinkedIn or WhatsApp.",
+      body: "To talk about automation, front-end or any of the projects above. The fastest way is LinkedIn or email.",
       whatsappLabel: "WhatsApp",
-      whatsappHint: "The fastest way to reach me",
       emailLabel: "Email",
       linkedinLabel: "LinkedIn",
       githubLabel: "GitHub",
       copy: "Copy email",
       copied: "Copied!",
-      similarSubject: "About the {project} project",
       form: {
         title: "Or send me a message",
         name: "Name",
@@ -1157,16 +1146,15 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
         email: "Email",
         emailPlaceholder: "you@company.com",
         subject: "Subject",
-        subjectPlaceholder: "e.g. a front-end opportunity",
+        subjectPlaceholder: "e.g. automation, front-end or one of the projects",
         message: "Message",
-        messagePlaceholder: "Tell me a bit about the role, the team or the project.",
+        messagePlaceholder: "What would you like to talk about?",
         submitEmail: "Send by email",
-        submitWhatsapp: "Send on WhatsApp",
-        hint: "Both buttons open your email or WhatsApp with the message ready to go.",
+        hint: "The button opens your email with the message ready to go.",
       },
     },
     footer: {
-      tagline: "Front-end developer in São Paulo.",
+      tagline: "RPA and front-end developer in São Paulo.",
       builtWith: "Built with Next.js, Tailwind CSS and Framer Motion.",
       backToTop: "Back to top",
     },

@@ -8,7 +8,7 @@ import { useTilt } from "@/lib/use-tilt";
 import { EASE_OUT } from "@/lib/cn";
 
 // Mesma ordem de dictionary.services.items.
-const ICONS: LucideIcon[] = [MonitorSmartphone, LayoutDashboard, Workflow, Palette];
+const ICONS: LucideIcon[] = [Workflow, MonitorSmartphone, LayoutDashboard, Palette];
 
 export function ServicesSection({ dictionary }: { dictionary: PortfolioDictionary }) {
   const services = dictionary.services;

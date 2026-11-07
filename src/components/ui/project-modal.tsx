@@ -17,12 +17,10 @@ export function ProjectModal({
   project,
   labels,
   onClose,
-  onSimilar,
 }: {
   project: Project | null;
   labels: Labels;
   onClose: () => void;
-  onSimilar: (project: Project) => void;
 }) {
   // O portal só existe no navegador.
   const isClient = useSyncExternalStore(noopSubscribe, () => true, () => false);
@@ -31,7 +29,7 @@ export function ProjectModal({
   return createPortal(
     <AnimatePresence>
       {project && (
-        <ModalContent key={project.slug} project={project} labels={labels} onClose={onClose} onSimilar={onSimilar} />
+        <ModalContent key={project.slug} project={project} labels={labels} onClose={onClose} />
       )}
     </AnimatePresence>,
     document.body,
@@ -58,12 +56,10 @@ function ModalContent({
   project,
   labels,
   onClose,
-  onSimilar,
 }: {
   project: Project;
   labels: Labels;
   onClose: () => void;
-  onSimilar: (project: Project) => void;
 }) {
   const [[index, direction], setSlide] = useState<[number, number]>([0, 0]);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -299,14 +295,6 @@ function ModalContent({
             </motion.ul>
 
             <motion.div variants={itemVariants} className="mt-8 flex flex-col gap-2.5">
-              <button
-                type="button"
-                onClick={() => onSimilar(project)}
-                className="focus-ring bg-brand group inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-semibold text-white shadow-[0_16px_36px_-16px_rgb(192_38_211/0.7)] transition-transform hover:scale-[1.02]"
-              >
-                <Sparkles className="h-4 w-4 transition-transform duration-500 group-hover:rotate-12" />
-                {labels.similar}
-              </button>
               <div className="flex gap-2.5">
                 {project.link && (
                   <a

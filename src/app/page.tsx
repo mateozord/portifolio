@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
-import { portfolioContent, type Project } from "@/content/portfolio-content";
+import { portfolioContent } from "@/content/portfolio-content";
 import { useLocale } from "@/lib/locale-store";
 import { AmbientBackground, ScrollProgress } from "@/components/layout/ambient";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -22,25 +22,11 @@ import { ScrollRibbon } from "@/components/effects/scroll-ribbon";
 export default function Home() {
   const locale = useLocale();
   const dictionary = portfolioContent[locale];
-  const [contactSubject, setContactSubject] = useState("");
-  const [prefillKey, setPrefillKey] = useState(0);
 
   useEffect(() => {
     document.documentElement.lang = locale === "pt" ? "pt-BR" : "en";
   }, [locale]);
 
-  // "Quero um projeto assim": preenche o assunto e leva até o contato.
-  const handleSimilar = useCallback(
-    (project: Project) => {
-      setContactSubject(dictionary.contact.similarSubject.replace("{project}", project.title));
-      setPrefillKey((key) => key + 1);
-      // Espera o modal fechar (e liberar a rolagem) antes de rolar.
-      window.setTimeout(() => {
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 320);
-    },
-    [dictionary],
-  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -56,15 +42,10 @@ export default function Home() {
         <ShowReel dictionary={dictionary} />
         <TechMarquee label={dictionary.marqueeLabel} />
         <ServicesSection dictionary={dictionary} />
-        <ProjectsSection dictionary={dictionary} onSimilar={handleSimilar} />
+        <ProjectsSection dictionary={dictionary} />
         <AboutSection dictionary={dictionary} />
         <ProcessSection dictionary={dictionary} />
-        <ContactSection
-          dictionary={dictionary}
-          subject={contactSubject}
-          onSubjectChange={setContactSubject}
-          prefillKey={prefillKey}
-        />
+        <ContactSection dictionary={dictionary} />
       </main>
 
       <SiteFooter dictionary={dictionary} />
