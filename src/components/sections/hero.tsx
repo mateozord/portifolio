@@ -14,7 +14,7 @@ import { ArrowDown, Database } from "lucide-react";
 import { profile, type PortfolioDictionary } from "@/content/portfolio-content";
 import { AnimatedHeading, Magnetic } from "@/components/ui/motion-primitives";
 import { RainbowStars } from "@/components/effects/rainbow-stars";
-import { WhatsappIcon } from "@/components/ui/brand-icons";
+import { GithubIcon } from "@/components/ui/brand-icons";
 import { cn, EASE_OUT } from "@/lib/cn";
 import { LiquidBlob } from "@/components/effects/liquid-blob";
 
@@ -96,12 +96,12 @@ export function Hero({ dictionary }: { dictionary: PortfolioDictionary }) {
             </Magnetic>
             <Magnetic strength={0.2}>
               <a
-                href={profile.whatsappLink}
+                href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="focus-ring border-line-strong bg-surface hover:border-ink/40 inline-flex items-center gap-2 rounded-full border py-3.5 pr-6 pl-5 font-semibold backdrop-blur transition-colors"
               >
-                <WhatsappIcon className="h-4 w-4 text-emerald-500" />
+                <GithubIcon className="h-4 w-4" />
                 {hero.ctaSecondary}
               </a>
             </Magnetic>

@@ -182,7 +182,7 @@ export function BusinessPage() {
         <Benefits t={t} />
         <Examples t={t} />
         <PricingSection dictionary={dictionary} locale={locale} />
-        <ProcessSection dictionary={dictionary} />
+        <ProcessSection dictionary={{ ...dictionary, process: dictionary.processBusiness }} />
         <Faq t={t} />
         <Final t={t} whatsapp={whatsapp} />
       </main>

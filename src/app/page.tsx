@@ -18,7 +18,6 @@ import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { PauseOffscreen } from "@/components/layout/pause-offscreen";
 import { ShowReel } from "@/components/sections/show-reel";
 import { ScrollRibbon } from "@/components/effects/scroll-ribbon";
-import { WhatsappFab } from "@/components/layout/whatsapp-fab";
 
 export default function Home() {
   const locale = useLocale();
@@ -69,7 +68,6 @@ export default function Home() {
       </main>
 
       <SiteFooter dictionary={dictionary} />
-      <WhatsappFab label={dictionary.hero.ctaSecondary} />
     </MotionConfig>
   );
 }

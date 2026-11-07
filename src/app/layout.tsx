@@ -21,13 +21,13 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mateusfantin.vercel.app"),
-  title: "Mateus Fantin | Sites, sistemas e automações",
+  title: "Mateus Fantin | Desenvolvedor front-end",
   description:
-    "Mateus Fantin, desenvolvedor em São Paulo: sites, sistemas web, dashboards, automações e design — do primeiro rascunho ao produto no ar.",
+    "Portfólio de Mateus Fantin, desenvolvedor front-end em São Paulo: React, TypeScript, Next.js e Python, com estudos de caso de produtos no ar.",
   openGraph: {
-    title: "Mateus Fantin | Sites, sistemas e automações",
+    title: "Mateus Fantin | Desenvolvedor front-end",
     description:
-      "Sites, sistemas web, dashboards e automações com design próprio. Conheça os projetos de Mateus Fantin.",
+      "React, TypeScript, Next.js e Python. Estudos de caso de produtos no ar, do problema ao código.",
     url: "https://mateusfantin.vercel.app",
     siteName: "Mateus Fantin",
     locale: "pt_BR",

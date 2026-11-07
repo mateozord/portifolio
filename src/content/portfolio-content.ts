@@ -131,6 +131,8 @@ export type PortfolioDictionary = {
     subtitle: string;
     steps: { title: string; description: string }[];
   };
+  /** Processo voltado a clientes, usado só em /negocios. */
+  processBusiness: PortfolioDictionary["process"];
   contact: {
     /** Dica do lago de koi no fundo do card. */
     pondHint: string;
@@ -161,8 +163,7 @@ export type PortfolioDictionary = {
       hint: string;
     };
   };
-  /** business: link discreto para a página de sites para negócios locais (/negocios). */
-  footer: { tagline: string; builtWith: string; backToTop: string; business: string };
+  footer: { tagline: string; builtWith: string; backToTop: string };
 };
 
 export const profile = {
@@ -657,7 +658,7 @@ function buildProjects(locale: Locale): Project[] {
 export const portfolioContent: Record<Locale, PortfolioDictionary> = {
   pt: {
     nav: {
-      services: "Serviços",
+      services: "Competências",
       projects: "Projetos",
       about: "Sobre",
       process: "Processo",
@@ -668,13 +669,13 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     },
     theme: { toLight: "Mudar para o tema claro", toDark: "Mudar para o tema escuro" },
     hero: {
-      availability: "Disponível para novos projetos",
-      title: "Sites, sistemas e automações que *fazem seu negócio andar.*",
+      availability: "Front-end · React · TypeScript",
+      title: "Construo interfaces que *as pessoas entendem.*",
       intro:
-        "Sou Mateus Fantin, desenvolvedor em São Paulo. Uno design, banco de dados, código e automação para entregar produtos completos: do primeiro rascunho ao site no ar.",
+        "Sou Mateus Fantin, desenvolvedor front-end em São Paulo e formado em Análise e Desenvolvimento de Sistemas. Trabalho com React, TypeScript e Next.js, e uso Python e bancos de dados para automatizar processos e dar forma aos dados.",
       ctaPrimary: "Ver projetos",
-      ctaSecondary: "Falar no WhatsApp",
-      proof: ["6 projetos construídos", "Design + código + dados", "São Paulo, BR"],
+      ctaSecondary: "Ver GitHub",
+      proof: ["6 projetos no ar", "React · TypeScript · Python", "São Paulo, BR"],
       floatingLive: "Dados ao vivo",
       floatingMasterpiece: "Rainbow Masterpiece",
       floatingStack: "Supabase · RLS",
@@ -737,34 +738,34 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     },
     reel: { words: ["Projetos", "reais"], cta: "Ver projetos", caption: "Sites e sistemas no ar, feitos do zero" },
     services: {
-      eyebrow: "Serviços",
-      title: "O que posso *fazer por você*",
+      eyebrow: "Competências",
+      title: "O que eu *levo para o time*",
       subtitle:
-        "Da página que apresenta sua marca ao sistema que organiza sua operação. Você fala com uma pessoa só, do começo ao fim.",
+        "Do layout ao banco de dados: entrego a funcionalidade inteira e sei explicar cada decisão.",
       items: [
         {
-          title: "Sites e landing pages",
+          title: "Front-end",
           description:
-            "Sites institucionais, portfólios e páginas de venda rápidos, responsivos e com identidade própria, feitos para transformar visitantes em clientes.",
-          tags: ["Next.js", "React", "SEO"],
+            "Interfaces em React, Next.js e TypeScript: responsivas, acessíveis e rápidas, com animações que ajudam a entender em vez de só enfeitar.",
+          tags: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
         },
         {
-          title: "Sistemas e painéis",
+          title: "Dados e back-end",
           description:
-            "Aplicações web com login, banco de dados e dashboards que transformam planilhas e dados soltos em decisões claras.",
-          tags: ["Supabase", "PostgreSQL", "Dashboards"],
+            "APIs e bancos de dados com Supabase, PostgreSQL e FastAPI, regras de acesso no próprio banco (RLS) e integração com APIs externas.",
+          tags: ["PostgreSQL", "Supabase", "FastAPI"],
         },
         {
-          title: "Automação de processos",
+          title: "Automação",
           description:
-            "Robôs e integrações que tiram tarefas repetitivas do seu caminho: relatórios, planilhas, prazos, WhatsApp e rotinas do dia a dia.",
-          tags: ["Python", "FastAPI", "Integrações"],
+            "Robôs e scripts em Python que tiram tarefas repetitivas do caminho: coleta de dados, relatórios e rotinas agendadas.",
+          tags: ["Python", "GitHub Actions", "APIs"],
         },
         {
-          title: "Design e identidade",
+          title: "UX/UI e motion",
           description:
-            "Interfaces bonitas e fáceis de usar, identidade visual e animações que fazem sua marca parecer tão boa quanto ela é.",
-          tags: ["UI", "Identidade visual", "Motion"],
+            "Design de interface pensado em quem usa, e motion design feito em código com Framer Motion e Remotion.",
+          tags: ["UI", "Framer Motion", "Remotion"],
         },
       ],
     },
@@ -788,7 +789,7 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       openCase: "Ver detalhes",
       live: "Ver ao vivo",
       code: "Código",
-      similar: "Quero um projeto assim",
+      similar: "Conversar sobre este projeto",
       highlightsTitle: "Destaques",
       stackTitle: "Tecnologias",
       close: "Fechar",
@@ -837,6 +838,29 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     },
     process: {
       eyebrow: "Como trabalho",
+      title: "Do problema *ao código no ar*",
+      subtitle: "Como eu conduzo uma funcionalidade, sozinho ou em time.",
+      steps: [
+        {
+          title: "Entender",
+          description: "Antes do código: qual é o problema real, quem usa e de onde vêm os dados.",
+        },
+        {
+          title: "Desenhar",
+          description: "Protótipo da interface e as decisões técnicas registradas, para o time poder revisar.",
+        },
+        {
+          title: "Construir",
+          description: "TypeScript estrito, linter e testes automatizados, em commits pequenos e fáceis de revisar.",
+        },
+        {
+          title: "Medir",
+          description: "Teste no celular e no computador, medição de desempenho e ajuste do que os números mostrarem.",
+        },
+      ],
+    },
+    processBusiness: {
+      eyebrow: "Como trabalho",
       title: "Um processo *simples e transparente*",
       subtitle: "Você sabe o que está acontecendo em cada etapa, sem surpresas no meio do caminho.",
       steps: [
@@ -861,8 +885,8 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     contact: {
       pondHint: "Clique na água para alimentar os peixes",
       eyebrow: "Contato",
-      title: "Tem um projeto em mente? *Vamos tirar do papel.*",
-      body: "Me conte sua ideia: um site, um sistema, uma automação ou uma identidade visual. Eu respondo com um caminho claro, sem compromisso.",
+      title: "Vamos *conversar?*",
+      body: "Para oportunidades, projetos ou uma conversa sobre código. Respondo por e-mail, LinkedIn ou WhatsApp.",
       whatsappLabel: "WhatsApp",
       whatsappHint: "O jeito mais rápido de falar comigo",
       emailLabel: "E-mail",
@@ -870,7 +894,7 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       githubLabel: "GitHub",
       copy: "Copiar e-mail",
       copied: "Copiado!",
-      similarSubject: "Quero um projeto parecido com o {project}",
+      similarSubject: "Sobre o projeto {project}",
       form: {
         title: "Ou me mande uma mensagem",
         name: "Nome",
@@ -878,24 +902,23 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
         email: "E-mail",
         emailPlaceholder: "voce@empresa.com",
         subject: "Assunto",
-        subjectPlaceholder: "Ex.: site para minha clínica",
+        subjectPlaceholder: "Ex.: oportunidade de front-end",
         message: "Mensagem",
-        messagePlaceholder: "Conte um pouco sobre a ideia, o prazo e o que você espera do projeto.",
+        messagePlaceholder: "Conte um pouco sobre a vaga, o time ou o projeto.",
         submitEmail: "Enviar por e-mail",
         submitWhatsapp: "Enviar pelo WhatsApp",
         hint: "Os botões abrem seu e-mail ou WhatsApp com a mensagem pronta.",
       },
     },
     footer: {
-      tagline: "Sites, sistemas e automações com design próprio.",
+      tagline: "Desenvolvedor front-end em São Paulo.",
       builtWith: "Feito com Next.js, Tailwind CSS e Framer Motion.",
       backToTop: "Voltar ao topo",
-      business: "Sites para negócios locais",
     },
   },
   en: {
     nav: {
-      services: "Services",
+      services: "Skills",
       projects: "Projects",
       about: "About",
       process: "Process",
@@ -906,13 +929,13 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     },
     theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme" },
     hero: {
-      availability: "Available for new projects",
-      title: "Websites, systems and automations that *move your business forward.*",
+      availability: "Front-end · React · TypeScript",
+      title: "I build interfaces *people understand.*",
       intro:
-        "I'm Mateus Fantin, a developer based in São Paulo. I bring design, databases, code and automation together to ship complete products: from the first sketch to a live site.",
+        "I\'m Mateus Fantin, a front-end developer in São Paulo with a degree in Systems Analysis and Development. I work with React, TypeScript and Next.js, and use Python and databases to automate processes and give shape to data.",
       ctaPrimary: "See projects",
-      ctaSecondary: "Message me on WhatsApp",
-      proof: ["6 projects built", "Design + code + data", "São Paulo, Brazil"],
+      ctaSecondary: "See GitHub",
+      proof: ["6 projects live", "React · TypeScript · Python", "São Paulo, Brazil"],
       floatingLive: "Live data",
       floatingMasterpiece: "Rainbow Masterpiece",
       floatingStack: "Supabase · RLS",
@@ -970,34 +993,34 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     },
     reel: { words: ["Real", "work"], cta: "See projects", caption: "Live sites and systems, built from scratch" },
     services: {
-      eyebrow: "Services",
-      title: "What I can *do for you*",
+      eyebrow: "Skills",
+      title: "What I *bring to the team*",
       subtitle:
-        "From the page that introduces your brand to the system that runs your operation. You deal with one person, from start to finish.",
+        "From layout to database: I ship the whole feature and can explain every decision.",
       items: [
         {
-          title: "Websites and landing pages",
+          title: "Front-end",
           description:
-            "Company sites, portfolios and sales pages that are fast, responsive and truly yours, built to turn visitors into clients.",
-          tags: ["Next.js", "React", "SEO"],
+            "Interfaces in React, Next.js and TypeScript: responsive, accessible and fast, with motion that helps people understand instead of just decorating.",
+          tags: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
         },
         {
-          title: "Systems and dashboards",
+          title: "Data and back-end",
           description:
-            "Web apps with login, a database and dashboards that turn spreadsheets and scattered data into clear decisions.",
-          tags: ["Supabase", "PostgreSQL", "Dashboards"],
+            "APIs and databases with Supabase, PostgreSQL and FastAPI, access rules enforced in the database (RLS) and integrations with external APIs.",
+          tags: ["PostgreSQL", "Supabase", "FastAPI"],
         },
         {
-          title: "Process automation",
+          title: "Automation",
           description:
-            "Bots and integrations that take repetitive work off your plate: reports, spreadsheets, deadlines, WhatsApp and daily routines.",
-          tags: ["Python", "FastAPI", "Integrations"],
+            "Python bots and scripts that take repetitive work off the table: data collection, reports and scheduled routines.",
+          tags: ["Python", "GitHub Actions", "APIs"],
         },
         {
-          title: "Design and identity",
+          title: "UX/UI and motion",
           description:
-            "Beautiful, easy-to-use interfaces, visual identity and motion that make your brand look as good as it is.",
-          tags: ["UI", "Visual identity", "Motion"],
+            "Interface design built around the people who use it, and motion design written in code with Framer Motion and Remotion.",
+          tags: ["UI", "Framer Motion", "Remotion"],
         },
       ],
     },
@@ -1021,7 +1044,7 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       openCase: "See details",
       live: "View live",
       code: "Code",
-      similar: "I want a project like this",
+      similar: "Talk about this project",
       highlightsTitle: "Highlights",
       stackTitle: "Tech stack",
       close: "Close",
@@ -1070,6 +1093,29 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     },
     process: {
       eyebrow: "How I work",
+      title: "From problem *to shipped code*",
+      subtitle: "How I take a feature through, on my own or in a team.",
+      steps: [
+        {
+          title: "Understand",
+          description: "Before any code: what the real problem is, who uses it and where the data comes from.",
+        },
+        {
+          title: "Design",
+          description: "A prototype of the interface and the technical decisions written down so the team can review them.",
+        },
+        {
+          title: "Build",
+          description: "Strict TypeScript, a linter and automated tests, in small commits that are easy to review.",
+        },
+        {
+          title: "Measure",
+          description: "Testing on phone and desktop, measuring performance and fixing whatever the numbers point to.",
+        },
+      ],
+    },
+    processBusiness: {
+      eyebrow: "How I work",
       title: "A *simple, transparent* process",
       subtitle: "You know what's happening at every step, with no surprises along the way.",
       steps: [
@@ -1094,8 +1140,8 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
     contact: {
       pondHint: "Click the water to feed the fish",
       eyebrow: "Contact",
-      title: "Have a project in mind? *Let's make it real.*",
-      body: "Tell me your idea: a website, a system, an automation or a visual identity. I'll reply with a clear path forward, no strings attached.",
+      title: "Let's *talk?*",
+      body: "For opportunities, projects or a chat about code. I reply by email, LinkedIn or WhatsApp.",
       whatsappLabel: "WhatsApp",
       whatsappHint: "The fastest way to reach me",
       emailLabel: "Email",
@@ -1103,7 +1149,7 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
       githubLabel: "GitHub",
       copy: "Copy email",
       copied: "Copied!",
-      similarSubject: "I want a project like {project}",
+      similarSubject: "About the {project} project",
       form: {
         title: "Or send me a message",
         name: "Name",
@@ -1111,19 +1157,18 @@ export const portfolioContent: Record<Locale, PortfolioDictionary> = {
         email: "Email",
         emailPlaceholder: "you@company.com",
         subject: "Subject",
-        subjectPlaceholder: "e.g. a website for my clinic",
+        subjectPlaceholder: "e.g. a front-end opportunity",
         message: "Message",
-        messagePlaceholder: "Tell me a bit about the idea, the timeline and what you expect from the project.",
+        messagePlaceholder: "Tell me a bit about the role, the team or the project.",
         submitEmail: "Send by email",
         submitWhatsapp: "Send on WhatsApp",
         hint: "Both buttons open your email or WhatsApp with the message ready to go.",
       },
     },
     footer: {
-      tagline: "Websites, systems and automations with original design.",
+      tagline: "Front-end developer in São Paulo.",
       builtWith: "Built with Next.js, Tailwind CSS and Framer Motion.",
       backToTop: "Back to top",
-      business: "Websites for local businesses",
     },
   },
 };
