@@ -4,5 +4,11 @@
     "node_modules": true,
     "next-env.d.ts": true,
     "*.tsbuildinfo": true
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "package.json": "package-lock.json, tsconfig.json, next.config.ts, eslint.config.mjs, postcss.config.mjs, .gitignore, .gitattributes",
+    "README.md": "AGENTS.md, CLAUDE.md"
   }
 }
