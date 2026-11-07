@@ -16,7 +16,6 @@ src/
     page.tsx           Portfólio (/)
     negocios/          Página para negócios locais (/negocios)
     demos/             Sites de demonstração (restaurante, academia, mercado)
-    experimentos/      Protótipos visuais, fora da navegação e sem indexação
   components/
     layout/            Cabeçalho, rodapé, fundo, tema, idioma e rolagem
     sections/          Seções da página (hero, projetos, sobre, contato...)
